@@ -5,6 +5,7 @@
     }
 
     let clientID = genId();
+    const cestmoi_channel = <?= json_encode('cestmoi/' . $_USER['username'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     let cestmoi_ws = null,
         cestmoi_pingIv = null;
 
@@ -45,14 +46,14 @@
 
     function cestmoi_ping() {
         if (cestmoi_ws?.readyState === 1) {
-            cestmoi_ws.send(`cestmoi/<?php echo $_USER["username"] ?>:ping`);
+            cestmoi_ws.send(cestmoi_channel + ':ping');
             // console.log("ping sent");
         }
     }
 
     function cestmoi_send(type, data = {}) {
         if (cestmoi_ws?.readyState === 1)
-            cestmoi_ws.send(`cestmoi/<?php echo $_USER["username"] ?>:${JSON.stringify({ type, from: clientID, ...data })}`);
+            cestmoi_ws.send(cestmoi_channel + ':' + JSON.stringify({ type, from: clientID, ...data }));
     }
 
     function cestmoi_handleMsg(msg) {

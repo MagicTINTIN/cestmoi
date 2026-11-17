@@ -26,6 +26,8 @@ function send_websocket_notification($content): void
         ]])
     );
 
-    if (strlen($msg) > 0)
-        $_ACHIEVEMENT_NOTIFICATIONS .= "\ncestmoi_handleMsg(JSON.parse(`". trim($msg) . "`));\n";
+    // emitted as a JS object literal: the HEX flags keep </script>, quotes and & inert
+    $js = json_encode($content, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    if ($js !== false)
+        $_ACHIEVEMENT_NOTIFICATIONS .= "\ncestmoi_handleMsg(" . $js . ");\n";
 }
