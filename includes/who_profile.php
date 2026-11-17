@@ -9,8 +9,9 @@ function do_profile_exists(?PDO $dbm = null): array
     if (!$_USER) return [];
     $dbm ??= dbmConnect();
 
-    $stmt = $dbm->prepare('SELECT * FROM user_info WHERE qsj_id = ? OR username = ? LIMIT 1');
-    $stmt->execute([$_USER["id"], $_USER["username"]]);
+    // keyed on the immutable QSJ id only: a re-registered username must not inherit an old profile
+    $stmt = $dbm->prepare('SELECT * FROM user_info WHERE qsj_id = ? LIMIT 1');
+    $stmt->execute([$_USER["id"]]);
     $count = $stmt->rowcount();
     if ($count) return $stmt->fetch();
     else return [];
